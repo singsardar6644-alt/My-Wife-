@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">My Princess 🌷</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message from Pamtya 💋</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #ffe6f2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            z-index: 10;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+            transition: all 0.3s;
+        }
+
+        .mailbox {
+            font-size: 80px;
+            cursor: pointer;
+            user-select: none;
+            display: inline-block;
+            transition: transform 0.1s;
+        }
+
+        .mailbox:active {
+            transform: scale(0.9);
+        }
+
+        #counter {
+            color: #ff4d94;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #message {
+            margin-top: 20px;
+            min-height: 50px;
+            color: #555;
+            font-style: italic;
+        }
+
+        #final-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100;
+            overflow-y: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .love-text {
+            color: #ff0066;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 101;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1>Pamtya sent you Mail To my Mom's ko Fawwerii 💋</h1>
+        <div class="mailbox" onclick="handleMailboxClick()">📫</div>
+        <div id="counter">Clicks needed: 100</div>
+        <p id="message">Tap the mailbox to open your surprise...</p>
+    </div>
+
+    <div id="final-page">
+        <h1 style="color: #ff0066;">I love you My Beautiful And Prettiest wife🌻🌷</h1>
+        <div id="massive-love" class="love-text"></div>
+    </div>
+
+    <canvas id="particleCanvas" class="canvas-container"></canvas>
+
+    <script>
+        let clicks = 0;
+        const totalNeeded = 100;
+        
+        // 100 Different Lines
+        const funnyLines = [
+            "Wait, it's stuck!", "Try harder!", "Are you sure you want this?", "Almost... not really.",
+            "Keep clicking!", "The lock is rusty!", "Pamtya's love is heavy!", "Are your fingers tired?",
+            "Still closed...", "Maybe tap it to the left?", "Nope, still locked.", "Is that all you got?",
+            "The stars are waiting...", "Patience is a virtue!", "Click click click!", "Something is happening...",
+            "Just 80 more times!", "You're doing great!", "The mailman forgot the key!", "Wiggle the handle!",
+            "It's getting warmer!", "The flowers are blooming inside!", "Is it 100 yet?", "Keep going, beautiful!",
+            "Nearly there!", "Locked with a kiss!", "Password? Just kidding, keep clicking!", "Don't give up now!",
+            "The snow is starting to fall...", "So close!", "Can you feel the love?", "Tap, tap, tap!",
+            "Still worth the wait!", "Almost 50% there!", "Halfway point soon!", "You're a clicking pro!",
+            "The mailbox likes the attention.", "Persistence pays off!", "Something big is coming!", "Just a little more!",
+            "Are we there yet?", "Almost halfway!", "50 down, 50 to go!", "The hinges are moving!",
+            "I can see a glow!", "Keep it up, wifey!", "Don't stop!", "Magic is loading...",
+            "40 more!", "39...", "38...", "Keep the pace!",
+            "Getting closer to the treasure!", "The stars are aligning!", "The flowers are ready!", "Is it open yet?",
+            "30 to go!", "You're so fast!", "Clicking queen!", "The lock is clicking!",
+            "25 more tries!", "So much love inside!", "Can you hear the music?", "20 to go!",
+            "19...", "18...", "17...", "16...", "15...", "14...", "Almost!",
+            "12 more!", "11...", "TEN!", "NINE!", "EIGHT!", "SEVEN!", "SIX!", "FIVE!",
+            "FOUR!", "THREE!", "TWO!", "ONE!", "LAST ONE! BIG CLICK!"
+        ];
+
+        function handleMailboxClick() {
+            clicks++;
+            const counterEl = document.getElementById('counter');
+            const messageEl = document.getElementById('message');
+            const mailboxEl = document.querySelector('.mailbox');
+
+            if (clicks < totalNeeded) {
+                counterEl.innerText = `Clicks needed: ${totalNeeded - clicks}`;
+                messageEl.innerText = funnyLines[clicks % funnyLines.length] || "Keep clicking!";
+                // Add a little shake effect
+                mailboxEl.style.transform = `translateX(${Math.sin(clicks)*5}px)`;
+            } else {
+                openMailbox();
+            }
+        }
+
+        function openMailbox() {
+            document.getElementById('container').style.display = 'none';
+            const finalPage = document.getElementById('final-page');
+            finalPage.style.display = 'block';
+            
+            // Generate the massive text
+            const loveContainer = document.getElementById('massive-love');
+            let content = "";
+            for(let i=0; i < 5000; i++) { // Generating a huge amount of text
+                content += "I love you My Beautiful,Prettiest,Loyal,Sexcy and sweatiest wife 🌻🌷 ";
+            }
+            loveContainer.innerText = content;
+
+            startParticles();
+        }
+
+        // Particle System for Stars, Flowers, and Snow
+        function startParticles() {
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const types = ['⭐', '🌸', '❄️', '✨', '🌻'];
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height - canvas.height;
+                    this.size = Math.random() * 20 + 10;
+                    this.speed = Math.random() * 2 + 1;
+                    this.symbol = types[Math.floor(Math.random() * types.length)];
+                    this.angle = Math.random() * 360;
+                    this.spin = Math.random() * 2 - 1;
+                }
+                update() {
+                    this.y += this.speed;
+                    this.angle += this.spin;
+                    if (this.y > canvas.height) {
+                        this.y = -20;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                draw() {
+                    ctx.font = `${this.size}px serif`;
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle * Math.PI / 180);
+                    ctx.fillText(this.symbol, 0, 0);
+                    ctx.restore();
+                }
+            }
+
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
